@@ -23,10 +23,11 @@ public class Main {
             2026
         );
 
-        boolean percentagepass = candidate.getPercentage() >= job.getMinimumPercentage();
-        boolean backlogpass = candidate.getBacklog() <= job.getMaximumBacklogs();
-        boolean yearpass = candidate.getGraduationYear() == job.getrequiredGraduationYear();
-        boolean eligible = percentagepass && backlogpass && yearpass;
+    EligibilityRule[] rules = {
+    new PercentageRule(),
+    new BacklogRule(),
+    new GraduationYearRule()
+};
 
         System.out.println("=============================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
@@ -37,31 +38,27 @@ public class Main {
         System.out.println("Role: " + job.getRole());
         System.out.println();
 
-        if(percentagepass) {
-            System.out.println("Percentage : PASS");
-        } else {
-            System.out.println("Percentage : FAIL");
-        }
+        boolean eligible = true;
 
-        if(backlogpass) {
-            System.out.println("Backlogs : PASS");
-        } else {
-            System.out.println("Backlogs : FAIL");
-        }
+        for (int i = 0; i < rules.length; i++) { 
+            boolean passed = rules[i].check(candidate, job);
+            if (passed) {
+                System.out.println(rules[i].getRuleName() + " : PASS");
+            } else {
+                System.out.println(rules[i].getRuleName() + " : FAIL");
+                eligible = false;
+            }
+    }
+    System.out.println();
 
-        if(yearpass) {
-            System.out.println("Graduation Year : PASS");
-        } else {
-            System.out.println("Graduation Year : FAIL");
-        }
+    if (eligible) {
+        System.out.println("Final Result: Eligible");
+    } else {
+        System.out.println("Final Result: Not Eligible");
+    }
 
-        if(eligible) {
-            System.out.println("Final Result : ELIGIBLE");
-        } else {
-            System.out.println("Final Result : NOT ELIGIBLE");
-        }
+System.out.println("=============================");
 
-        System.out.println("=============================");
 
 
         scanner.close();
